@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local notes
 .local-notes/
+
+# playwright mcp
+.playwright-mcp/
