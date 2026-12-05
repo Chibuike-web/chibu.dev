@@ -80,7 +80,7 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<head>
-				<script type="text/javascript" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+				<script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 				<script src="/webmcp.js" defer />
 				<noscript>
 					<style>

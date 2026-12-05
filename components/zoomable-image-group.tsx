@@ -142,7 +142,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 				actionsRef={dialogActionsRef}
 			>
 				<AnimatePresence onExitComplete={() => dialogActionsRef.current?.unmount()}>
-					{isPreviewOpen && previewImage && (
+					{previewImage && (
 						<DialogContent
 							aria-label="Image preview"
 							finalFocus={openerRef}

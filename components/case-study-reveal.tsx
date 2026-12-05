@@ -36,7 +36,6 @@ const elements = {
 	nav: motion.nav,
 	p: motion.p,
 	h2: motion.h2,
-	ul: motion.ul,
 };
 
 const MotionLink = motion.create(Link);

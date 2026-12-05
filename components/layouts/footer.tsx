@@ -29,16 +29,14 @@ export function Footer() {
 						className={cn(
 							iconClass,
 							copied
-								? "translate-x-0 scale-[0.25] opacity-0 blur-[0.25rem]"
-								: "translate-x-0 scale-100 opacity-100 blur-none md:-translate-x-1 md:opacity-0 md:blur-[0.125rem] md:group-hover:translate-x-0 md:group-hover:opacity-100 md:group-hover:blur-none",
+								? "scale-[0.25] opacity-0 blur-[0.25rem]"
+								: "scale-100 opacity-100 blur-none md:-translate-x-1 md:opacity-0 md:blur-[0.125rem] md:group-hover:translate-x-0 md:group-hover:opacity-100 md:group-hover:blur-none",
 						)}
 					/>
 					<Check
 						className={cn(
 							iconClass,
-							copied
-								? "translate-x-0 scale-100 opacity-100 blur-none"
-								: "translate-x-0 scale-[0.25] opacity-0 blur-[0.25rem]",
+							copied ? "scale-100 opacity-100 blur-none" : "scale-[0.25] opacity-0 blur-[0.25rem]",
 						)}
 					/>
 				</span>

@@ -1,26 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export function useCopyEmail() {
 	const [copied, setCopied] = useState(false);
-	const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-	useEffect(() => {
-		return () => {
-			if (resetTimer.current !== null) clearTimeout(resetTimer.current);
-		};
-	}, []);
+	const timerId = useRef<ReturnType<typeof setTimeout>>(undefined);
 
 	const copyEmail = async () => {
 		try {
 			await navigator.clipboard.writeText("chibuikemaduabuchi2023@gmail.com");
-			if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+			clearTimeout(timerId.current);
 			setCopied(true);
-			resetTimer.current = setTimeout(() => {
-				setCopied(false);
-				resetTimer.current = null;
-			}, 2000);
+			timerId.current = setTimeout(() => setCopied(false), 2000);
 		} catch {
 			setCopied(false);
 		}
