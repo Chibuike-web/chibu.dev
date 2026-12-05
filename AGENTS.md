@@ -16,3 +16,11 @@ Before making any changes (editing files, writing code, installing packages, etc
 
 - Don't write "it is this, not that" contrasts, such as "access for one handover, not a permanent copy" or "approval comes from the patient, not the hospital". State what is true and why.
 - Don't use "quietly" or "silently".
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
