@@ -17,7 +17,7 @@ import settingsDark from "@/assets/knowledge-ci/settings-dark.webp";
 import { CaseStudyNavigation } from "@/components/case-study-navigation";
 
 export const metadata: Metadata = {
-	title: "Knowledge CI",
+	title: "Knowledge CI: Content Checks for Sanity",
 	alternates: { canonical: "/knowledge-ci", types: { "text/markdown": "/knowledge-ci.md" } },
 	description:
 		"How I built Knowledge CI, a Sanity Studio tool that checks a Knowledge Base for conflicts after every publish.",

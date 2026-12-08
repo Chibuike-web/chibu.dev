@@ -47,17 +47,14 @@ const nextConfig: NextConfig = {
 		];
 	},
 	async rewrites() {
-		const wantsMarkdown = [
-			{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
-		];
 		return {
-			// These pages are static and are served before afterFiles rewrites run, so their rewrites must be in beforeFiles.
-			beforeFiles: [
-				{ source: "/", has: wantsMarkdown, destination: "/index.md" },
-				{ source: "/orta", has: wantsMarkdown, destination: "/orta.md" },
-				{ source: "/knowledge-ci", has: wantsMarkdown, destination: "/knowledge-ci.md" },
+			fallback: [
+				{
+					source: "/:path*",
+					has: [{ type: "header", key: "x-portfolio-markdown", value: "1" }],
+					destination: "/not-found.md",
+				},
 			],
-			fallback: [{ source: "/:path*", has: wantsMarkdown, destination: "/not-found.md" }],
 		};
 	},
 };

@@ -48,6 +48,10 @@ Settings holds the Sanity token, the AI key, and MCP setup for Claude Code, Curs
 
 export function GET() {
 	return new Response(markdown, {
-		headers: { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" },
+		headers: {
+			"Content-Type": "text/markdown; charset=utf-8",
+			Vary: "Accept",
+			Link: '<https://chibu.dev/knowledge-ci>; rel="canonical"',
+		},
 	});
 }

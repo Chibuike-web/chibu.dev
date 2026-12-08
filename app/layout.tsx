@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { homepageDescription } from "@/lib/metadata";
 import "./globals.css";
 
 const sans = localFont({
@@ -51,8 +52,7 @@ export const metadata: Metadata = {
 	},
 	openGraph: {
 		title: "Chibuike Maduabuchi - Design Engineer",
-		description:
-			"Product thinking, interface design, and frontend engineering for complex workflows and data-heavy interfaces.",
+		description: homepageDescription,
 		url: "/",
 		siteName: "Chibuike Maduabuchi",
 		images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -61,8 +61,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "Chibuike Maduabuchi - Design Engineer",
-		description:
-			"Product thinking, interface design, and frontend engineering for complex workflows and data-heavy interfaces.",
+		description: homepageDescription,
 		images: ["/og-image.png"],
 	},
 };

@@ -4,12 +4,12 @@ import { Experience } from "@/components/layouts/experience";
 import { Hero } from "@/components/layouts/hero";
 import { Navbar } from "@/components/layouts/navbar";
 import { Projects } from "@/components/layouts/projects";
+import { homepageDescription } from "@/lib/metadata";
 
 export const metadata: Metadata = {
 	title: "Chibuike Maduabuchi - Design Engineer",
 	alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
-	description:
-		"Chibuike Maduabuchi is a design engineer who designs and builds digital products with a strong focus on structure, usability, and craft.",
+	description: homepageDescription,
 };
 
 export default function Home() {

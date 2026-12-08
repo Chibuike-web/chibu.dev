@@ -11,6 +11,10 @@ ${llms}`;
 
 export function GET() {
 	return new Response(markdown, {
-		headers: { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" },
+		headers: {
+			"Content-Type": "text/markdown; charset=utf-8",
+			Vary: "Accept",
+			Link: '<https://chibu.dev/>; rel="canonical"',
+		},
 	});
 }
