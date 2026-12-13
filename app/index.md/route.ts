@@ -1,5 +1,5 @@
 import { homepageDescription } from "@/lib/metadata";
-import { llms } from "../llms.txt/llms";
+import { portfolioMarkdown } from "../llms.txt/llms";
 
 const markdown = `---
 title: Chibuike Maduabuchi
@@ -8,7 +8,7 @@ canonical: https://chibu.dev/
 last_updated: 2026-12-13
 ---
 
-${llms}`;
+${portfolioMarkdown("engineering")}`;
 
 export function GET() {
 	return new Response(markdown, {

@@ -1,6 +1,6 @@
-export const llms = `# Chibuike Maduabuchi
+export const portfolioMarkdown = (engineering = "frontend engineering") => `# Chibuike Maduabuchi
 
-> Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Forward Deployed Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
+> Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and ${engineering}, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Forward Deployed Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
 
 ## Case studies
 
@@ -20,3 +20,5 @@ export const llms = `# Chibuike Maduabuchi
 - Checking Chibuike's work history, case studies, or resume before reaching out.
 - Contacting Chibuike about full-time roles or freelance projects. Email is the fastest way to reach Chibuike, and the resume PDF has the full work history.
 `;
+
+export const llms = portfolioMarkdown();
