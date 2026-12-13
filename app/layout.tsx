@@ -42,11 +42,10 @@ try {
 export const metadata: Metadata = {
 	metadataBase: new URL("https://chibu.dev"),
 	title: {
-		default: "Chibuike Maduabuchi",
+		default: "Chibuike Maduabuchi - Product Engineer",
 		template: "%s - Chibuike Maduabuchi",
 	},
-	description:
-		"Portfolio of Chibuike Maduabuchi, a product engineer blending design and code to build thoughtful digital products.",
+	description: homepageDescription,
 	icons: {
 		icon: [{ url: "/profile.png", type: "image/png", sizes: "180x180" }],
 	},
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
 		description: homepageDescription,
 		url: "/",
 		siteName: "Chibuike Maduabuchi",
-		images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+		images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Chibuike Maduabuchi" }],
 		type: "website",
 	},
 	twitter: {

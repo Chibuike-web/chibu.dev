@@ -1,6 +1,6 @@
 export const llms = `# Chibuike Maduabuchi
 
-> Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Forward Deployed Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
+> Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Forward Deployed Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
 
 ## Case studies
 
