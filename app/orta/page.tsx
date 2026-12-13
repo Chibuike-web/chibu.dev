@@ -175,7 +175,7 @@ export default function OrtaPage() {
 				<CaseStudyReveal className="flex flex-col gap-3">
 					<h2 className={headingClass}>My role</h2>
 					<p className={bodyClass}>
-						Design Engineer. I designed and built it, from ideation to implementation.
+						Product Engineer. I designed and built it, from ideation to implementation.
 					</p>
 				</CaseStudyReveal>
 			</section>

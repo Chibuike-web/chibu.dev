@@ -10,7 +10,7 @@ export function GET() {
 					name: "about-chibuike",
 					type: "skill-md",
 					description:
-						"Answer questions about Chibuike Maduabuchi, a design engineer, and help someone get in touch about a role or project.",
+						"Answer questions about Chibuike Maduabuchi, a product engineer, and help someone get in touch about a role or project.",
 					url: "https://chibu.dev/.well-known/agent-skills/about-chibuike/SKILL.md",
 					digest: `sha256:${createHash("sha256").update(skill).digest("hex")}`,
 				},

@@ -7,7 +7,7 @@ import { Projects } from "@/components/layouts/projects";
 import { homepageDescription } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-	title: "Chibuike Maduabuchi - Design Engineer",
+	title: "Chibuike Maduabuchi - Product Engineer",
 	alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
 	description: homepageDescription,
 };
@@ -19,7 +19,7 @@ export default function Home() {
 		name: "Chibuike Maduabuchi",
 		url: "https://chibu.dev",
 		image: "https://chibu.dev/profile.png",
-		jobTitle: "Design Engineer",
+		jobTitle: "Product Engineer",
 		knowsAbout: [
 			"Design engineering",
 			"Product design",
@@ -28,7 +28,7 @@ export default function Home() {
 			"Product engineering",
 		],
 		description:
-			"Design engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth.",
+			"Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth.",
 		email: "mailto:chibuikemaduabuchi2023@gmail.com",
 		worksFor: {
 			"@type": "Organization",

@@ -46,12 +46,12 @@ export const metadata: Metadata = {
 		template: "%s - Chibuike Maduabuchi",
 	},
 	description:
-		"Portfolio of Chibuike Maduabuchi, a design engineer blending design and code to build thoughtful digital products.",
+		"Portfolio of Chibuike Maduabuchi, a product engineer blending design and code to build thoughtful digital products.",
 	icons: {
 		icon: [{ url: "/profile.png", type: "image/png", sizes: "180x180" }],
 	},
 	openGraph: {
-		title: "Chibuike Maduabuchi - Design Engineer",
+		title: "Chibuike Maduabuchi - Product Engineer",
 		description: homepageDescription,
 		url: "/",
 		siteName: "Chibuike Maduabuchi",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Chibuike Maduabuchi - Design Engineer",
+		title: "Chibuike Maduabuchi - Product Engineer",
 		description: homepageDescription,
 		images: ["/og-image.png"],
 	},

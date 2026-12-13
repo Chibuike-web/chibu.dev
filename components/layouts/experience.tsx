@@ -4,7 +4,7 @@ const experience = [
 	{
 		start: "2026",
 		end: "Present",
-		title: "Design Engineer at Roboto Studio",
+		title: "Forward Deployed Engineer at Roboto Studio",
 		href: "https://robotostudio.com",
 		description:
 			"Currently building web experiences with React, Next.js, TypeScript, and Sanity. Redesigned and built the interfaces for the site search dialog and Ask a question widget on robotostudio.com. Translating Figma designs into reusable interfaces, with close attention to accessibility, motion, and performance.",

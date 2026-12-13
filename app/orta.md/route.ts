@@ -19,7 +19,7 @@ Platforms like Epic and Oracle Health assume big IT budgets and fully digital wo
 
 ## My role
 
-Design Engineer. I designed and built it, from ideation to implementation.
+Product Engineer. I designed and built it, from ideation to implementation.
 
 ## Patient Onboarding
 

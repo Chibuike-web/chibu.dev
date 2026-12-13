@@ -19,7 +19,7 @@ I built this to answer one question after every content change: do the entries a
 
 ## My role
 
-Design Engineer. I designed and built it, from the backend to the Studio screen. The recordings use a rebuilt interface with sample data.
+Product Engineer. I designed and built it, from the backend to the Studio screen. The recordings use a rebuilt interface with sample data.
 
 ## Checks
 

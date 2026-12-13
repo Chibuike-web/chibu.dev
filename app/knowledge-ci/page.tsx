@@ -173,7 +173,7 @@ export default function KnowledgeCiPage() {
 				<CaseStudyReveal className="flex flex-col gap-3">
 					<h2 className={headingClass}>My role</h2>
 					<p className={bodyClass}>
-						Design Engineer. I designed and built it, from the backend to the Studio screen. The
+						Product Engineer. I designed and built it, from the backend to the Studio screen. The
 						recordings use a rebuilt interface with sample data.
 					</p>
 				</CaseStudyReveal>

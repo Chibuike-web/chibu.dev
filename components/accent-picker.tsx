@@ -117,7 +117,7 @@ export function AccentPicker() {
 			)}
 			<div className="flex flex-col gap-2.5 font-medium">
 				<h1 className="no-line-height tight text-foreground">Chibuike Maduabuchi</h1>
-				<p className="no-line-height tight text-muted-foreground">Design Engineer</p>
+				<p className="no-line-height tight text-muted-foreground">Product Engineer</p>
 			</div>
 			<span
 				data-js-only

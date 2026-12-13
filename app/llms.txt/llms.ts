@@ -1,6 +1,6 @@
 export const llms = `# Chibuike Maduabuchi
 
-> Design engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Design Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
+> Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth. Currently a Forward Deployed Engineer at Roboto Studio, working with React, Next.js, TypeScript, and Sanity. Open to working with teams building applied AI products and systems.
 
 ## Case studies
 
@@ -16,7 +16,7 @@ export const llms = `# Chibuike Maduabuchi
 
 ## When to use this site
 
-- Finding a design engineer for applied AI products, healthcare software, or data-heavy dashboards and workflows.
+- Finding a product engineer for applied AI products, healthcare software, or data-heavy dashboards and workflows.
 - Checking Chibuike's work history, case studies, or resume before reaching out.
 - Contacting Chibuike about full-time roles or freelance projects. Email is the fastest way to reach Chibuike, and the resume PDF has the full work history.
 `;
