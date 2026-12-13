@@ -1,6 +1,6 @@
 const markdown = `---
 title: Orta
-description: How I built Orta, a platform for digitising patient records and transferring them between hospitals with patient approval.
+description: How I built Orta to onboard patients, organize records, and share them between hospitals with patient approval.
 canonical: https://chibu.dev/orta
 last_updated: 2026-11-20
 ---

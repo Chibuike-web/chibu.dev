@@ -1,10 +1,11 @@
+import { homepageDescription } from "@/lib/metadata";
 import { llms } from "../llms.txt/llms";
 
 const markdown = `---
 title: Chibuike Maduabuchi
-description: Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft.
+description: ${homepageDescription}
 canonical: https://chibu.dev/
-last_updated: 2026-11-20
+last_updated: 2026-12-13
 ---
 
 ${llms}`;

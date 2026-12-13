@@ -24,11 +24,10 @@ export default function Home() {
 			"Design engineering",
 			"Product design",
 			"Interface design",
-			"Frontend engineering",
+			"Engineering",
 			"Product engineering",
 		],
-		description:
-			"Product engineer who designs and builds digital products with a strong focus on structure, usability, and craft. Works across product thinking, interface design, and frontend engineering, on complex workflows, data-heavy interfaces, and systems that need to feel simple without losing depth.",
+		description: homepageDescription,
 		email: "mailto:chibuikemaduabuchi2023@gmail.com",
 		worksFor: {
 			"@type": "Organization",

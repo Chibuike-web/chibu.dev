@@ -1,2 +1,2 @@
 export const homepageDescription =
-	"Chibuike Maduabuchi is a product engineer focused on product design and frontend engineering, with an interest in applied AI.";
+	"Chibuike Maduabuchi is a product engineer who designs and builds web apps with React, Next.js, and TypeScript. See his work on Orta and Knowledge CI.";

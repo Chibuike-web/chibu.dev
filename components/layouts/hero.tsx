@@ -12,7 +12,7 @@ export function Hero() {
 					structure, usability, and craft.
 				</p>
 				<p data-enter="2">
-					I work across product thinking, interface design, and frontend engineering, and I do my
+					I work across product thinking, interface design, and engineering, and I do my
 					best work on complex workflows, data-heavy interfaces, and systems that need to feel
 					simple without losing depth.
 				</p>

@@ -21,10 +21,10 @@ import transferSharedDiagnoses from "@/assets/orta/transfer-shared-diagnoses.web
 import { CaseStudyNavigation } from "@/components/case-study-navigation";
 
 export const metadata: Metadata = {
-	title: "Orta: Patient Records Transfer",
+	title: "Orta: Patient Records and Hospital Transfers",
 	alternates: { canonical: "/orta", types: { "text/markdown": "/orta.md" } },
 	description:
-		"How I built Orta, a platform for digitising patient records and transferring them between hospitals with patient approval.",
+		"How I built Orta to onboard patients, organize records, and share them between hospitals with patient approval.",
 	openGraph: {
 		url: "/orta",
 		siteName: "Chibuike Maduabuchi",
