@@ -2,7 +2,7 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 
 export const TooltipProvider = BaseTooltip.Provider;
 export const Tooltip = BaseTooltip.Root;
@@ -20,7 +20,7 @@ export function TooltipContent({
 		<BaseTooltip.Portal>
 			<BaseTooltip.Positioner side={side} sideOffset={sideOffset} className="z-40">
 				<BaseTooltip.Popup
-					className={cn(
+					className={clsx(
 						"origin-(--transform-origin) rounded-full bg-foreground px-2.5 py-1.5 text-xs leading-[1.25] font-medium whitespace-nowrap text-background transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.19,1,0.22,1)] data-ending-style:scale-96 data-ending-style:opacity-0 data-instant:transition-none data-starting-style:scale-96 data-starting-style:opacity-0 motion-reduce:transition-none",
 						className,
 					)}

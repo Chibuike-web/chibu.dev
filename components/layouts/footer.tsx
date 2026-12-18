@@ -1,7 +1,7 @@
 "use client";
 
 import { useCopyEmail } from "@/hooks/use-copy-email";
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 import { Check, CopyIcon } from "lucide-react";
 import { ThemeSwitcher } from "../theme-switcher";
 
@@ -26,7 +26,7 @@ export function Footer() {
 				<span className="sr-only">, copy email address</span>
 				<span aria-hidden="true" className="relative">
 					<CopyIcon
-						className={cn(
+						className={clsx(
 							iconClass,
 							copied
 								? "scale-[0.25] opacity-0 blur-[0.25rem]"
@@ -34,7 +34,7 @@ export function Footer() {
 						)}
 					/>
 					<Check
-						className={cn(
+						className={clsx(
 							iconClass,
 							copied ? "scale-100 opacity-100 blur-none" : "scale-[0.25] opacity-0 blur-[0.25rem]",
 						)}

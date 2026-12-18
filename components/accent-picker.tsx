@@ -13,7 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { LogoIcon } from "@/icons/logo-icon";
 import { playSound } from "@/lib/sound";
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 
 const accents = [
 	"graphite",
@@ -79,7 +79,7 @@ export function AccentPicker() {
 						/>
 						<span className="sr-only">{name}</span>
 						<span
-							className={cn(
+							className={clsx(
 								"rounded-full bg-(--accent-light) inset-ring inset-ring-black/6 dark:bg-(--accent-dark)",
 								selected ? "size-7 sm:size-[18px]" : "size-8 sm:size-5",
 							)}
@@ -100,7 +100,7 @@ export function AccentPicker() {
 					<PopoverTrigger aria-label="Change accent colour" className={triggerClass}>
 						<LogoIcon />
 					</PopoverTrigger>
-					<PopoverContent align="start" sideOffset={10} className="rounded-[20px] p-1.5">
+					<PopoverContent align="start" sideOffset={10} compact>
 						{swatches}
 					</PopoverContent>
 				</Popover>

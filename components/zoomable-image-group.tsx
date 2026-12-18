@@ -7,7 +7,7 @@ import { Dialog, type DialogActions, DialogClose, DialogContent } from "@/compon
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { playSound } from "@/lib/sound";
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 
 type GroupImage = { src: StaticImageData; darkSrc?: StaticImageData; alt: string };
 
@@ -32,16 +32,18 @@ function ThemedImage({
 		<>
 			<Image
 				src={image.src}
+				unoptimized
 				alt={image.alt}
 				width={width}
 				height={height}
 				loading="lazy"
 				placeholder="blur"
-				className={cn("h-auto w-full", image.darkSrc && "dark:hidden")}
+				className={clsx("h-auto w-full", image.darkSrc && "dark:hidden")}
 			/>
 			{image.darkSrc && (
 				<Image
 					src={image.darkSrc}
+					unoptimized
 					alt={image.alt}
 					width={width}
 					height={height}
@@ -126,7 +128,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 							event.preventDefault();
 							openPreview(index, event.currentTarget);
 						}}
-						className={cn(
+						className={clsx(
 							"block w-full cursor-zoom-in overflow-hidden rounded-xl ring ring-surface-hover [background:linear-gradient(var(--surface-muted),var(--surface-muted)),var(--background)] md:rounded-lg",
 							previewIndex === index && "pointer-events-none opacity-0",
 						)}

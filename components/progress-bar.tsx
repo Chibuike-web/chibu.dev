@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 import { ChevronsUpDown } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ProgressRing from "@/components/progress-ring";
@@ -88,7 +88,7 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 			</button>
 			<div
 				inert={!isExpanded}
-				className={cn(
+				className={clsx(
 					"grid transition-[grid-template-rows,opacity,filter] duration-150 ease-linear motion-reduce:transition-none",
 					isExpanded
 						? "grid-rows-[1fr] opacity-100 blur-0"

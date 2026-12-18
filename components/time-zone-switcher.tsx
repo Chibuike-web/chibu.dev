@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useNow } from "@/hooks/use-now";
 import { playSound } from "@/lib/sound";
-import { cn } from "@/lib/utils";
+import { clsx } from "cn/lite";
 
 const pillClass =
 	"group flex h-9 items-center gap-[5px] rounded-full pr-3 pl-2.5 text-[13px] font-semibold tabular-nums transition-colors duration-150 ease-out data-popup-open:bg-surface-hover sm:gap-1.5 sm:pr-4 sm:pl-3 sm:text-sm [@media(hover:hover)]:hover:bg-surface-hover";
@@ -71,7 +71,7 @@ export function TimeZoneSwitcher() {
 	return (
 		<Suspense
 			fallback={
-				<div data-js-only className={cn(pillClass, "invisible")}>
+				<div data-js-only className={clsx(pillClass, "invisible")}>
 					<Pill time="00:00AM" />
 				</div>
 			}
@@ -124,7 +124,7 @@ function ZoneClock() {
 				</PopoverTrigger>
 				<PopoverContent
 					align="end"
-					className={cn("flex flex-col gap-3.5", gapMinutes ? "w-75" : "w-85")}
+					className={clsx("flex flex-col gap-3.5", gapMinutes ? "w-75" : "w-85")}
 				>
 					<div className="flex items-center justify-between text-xs">
 						<span className="font-medium text-muted-foreground">Today, {shown.date}</span>
@@ -231,7 +231,7 @@ function DayTrack({
 					<legend className="sr-only">Clock time zone</legend>
 					<span
 						aria-hidden="true"
-						className={cn(
+						className={clsx(
 							"absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-[10px] bg-background transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-y-[3px] sm:left-[3px] sm:w-[calc(50%-3px)] sm:rounded-[9px]",
 							showMine && "translate-x-full",
 						)}
@@ -275,7 +275,7 @@ function ZoneOption({
 				className="sr-only"
 			/>
 			<span
-				className={cn(
+				className={clsx(
 					"text-sm font-semibold tracking-[-0.14px] transition-colors sm:text-[13px]",
 					selected ? "text-accent" : "text-muted-foreground",
 				)}

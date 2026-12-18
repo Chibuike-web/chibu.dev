@@ -34,6 +34,8 @@ export function Projects() {
 						<Image
 							src={project.image}
 							width={1200}
+							sizes="(min-width: 40rem) 19rem, 82vw"
+							quality={95}
 							alt={`${project.name} project preview`}
 							className="block h-auto w-full rounded-xl shadow-(--project-image-shadow)"
 						/>
