@@ -12,6 +12,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { LogoIcon } from "@/icons/logo-icon";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 const accents = [
@@ -31,6 +32,10 @@ type Accent = (typeof accents)[number];
 // The name is a heading, which can't go inside a button, so the button's ::after stretches over the whole profile instead.
 const triggerClass =
 	"flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent-soft text-accent after:absolute after:inset-0 after:rounded-full";
+
+function onOpenChange(open: boolean) {
+	if (open) playSound("open");
+}
 
 export function AccentPicker() {
 	const isDesktop = useMediaQuery("(min-width: 40rem)");
@@ -58,6 +63,7 @@ export function AccentPicker() {
 							checked={selected}
 							onChange={() => {
 								setAccent(name);
+								playSound("select");
 								const root = document.documentElement;
 								try {
 									if (name === "graphite") {
@@ -90,7 +96,7 @@ export function AccentPicker() {
 	return (
 		<div className="relative flex items-center gap-2.5 rounded-full pr-3.5 transition-colors duration-150 ease-out has-data-popup-open:bg-surface-muted [@media(hover:hover)]:hover:bg-surface-muted">
 			{isDesktop ? (
-				<Popover>
+				<Popover onOpenChange={onOpenChange}>
 					<PopoverTrigger aria-label="Change accent colour" className={triggerClass}>
 						<LogoIcon />
 					</PopoverTrigger>
@@ -99,7 +105,7 @@ export function AccentPicker() {
 					</PopoverContent>
 				</Popover>
 			) : (
-				<Drawer>
+				<Drawer onOpenChange={onOpenChange}>
 					<DrawerTrigger aria-label="Change accent colour" className={triggerClass}>
 						<LogoIcon />
 					</DrawerTrigger>

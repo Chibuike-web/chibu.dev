@@ -2,6 +2,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { playSound } from "@/lib/sound";
 
 const themes = [
 	{ value: "system", label: "System", Icon: Monitor },
@@ -20,6 +21,7 @@ const setTheme = (theme: (typeof themes)[number]["value"]) => {
 	root.dataset.theme = theme;
 	root.classList.toggle("dark", shouldUseDark);
 	root.classList.toggle("light", !shouldUseDark);
+	playSound("toggle", "normal");
 };
 
 export function ThemeSwitcher() {

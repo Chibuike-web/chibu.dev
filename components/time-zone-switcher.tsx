@@ -14,6 +14,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useNow } from "@/hooks/use-now";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 const pillClass =
@@ -108,6 +109,7 @@ function ZoneClock() {
 
 	const choose = (mineChosen: boolean) => {
 		setShowMine(mineChosen);
+		playSound("select");
 		try {
 			localStorage.setItem("clock-zone", mineChosen ? "mine" : "yours");
 		} catch {}

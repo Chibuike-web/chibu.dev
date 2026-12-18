@@ -6,6 +6,7 @@ import { caseStudyRevealProps } from "@/components/case-study-reveal";
 import { Dialog, type DialogActions, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 type GroupImage = { src: StaticImageData; darkSrc?: StaticImageData; alt: string };
@@ -75,17 +76,20 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 		openerRef.current = opener;
 		setDirection(null);
 		setPreviewIndex(index);
+		playSound("open");
 	};
 
 	const closePreview = () => {
 		setPreviewIndex(null);
 		setDirection(null);
+		playSound("close");
 	};
 
 	const showPreviousImage = () => {
 		if (previewIndex !== null && previewIndex > 0) {
 			setDirection(-1);
 			setPreviewIndex(previewIndex - 1);
+			playSound("tap");
 			if (previewIndex - 1 === 0) nextButtonRef.current?.focus();
 		}
 	};
@@ -94,6 +98,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 		if (previewIndex !== null && previewIndex < images.length - 1) {
 			setDirection(1);
 			setPreviewIndex(previewIndex + 1);
+			playSound("tap");
 			if (previewIndex + 1 === images.length - 1) previousButtonRef.current?.focus();
 		}
 	};

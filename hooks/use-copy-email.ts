@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { playSound } from "@/lib/sound";
 
 export function useCopyEmail() {
 	const [copied, setCopied] = useState(false);
@@ -9,12 +10,15 @@ export function useCopyEmail() {
 	const copyEmail = async () => {
 		try {
 			await navigator.clipboard.writeText("chibuikemaduabuchi2023@gmail.com");
-			clearTimeout(timerId.current);
-			setCopied(true);
-			timerId.current = setTimeout(() => setCopied(false), 2000);
 		} catch {
 			setCopied(false);
+			return;
 		}
+
+		clearTimeout(timerId.current);
+		setCopied(true);
+		timerId.current = setTimeout(() => setCopied(false), 2000);
+		playSound("success");
 	};
 
 	return { copied, copyEmail };
