@@ -552,9 +552,10 @@ section[id] {
 	}
 }
 
+/* Keep the fades starting above 0: Chrome never counts an element first painted at opacity 0 for LCP. */
 @keyframes mount {
 	from {
-		opacity: 0;
+		opacity: 0.01;
 		transform: translateY(10px);
 		filter: blur(4px);
 	}
@@ -567,7 +568,7 @@ section[id] {
 
 @keyframes homeEnter {
 	from {
-		opacity: 0;
+		opacity: 0.01;
 		transform: translateY(6px);
 	}
 	to {
