@@ -80,12 +80,12 @@ export function AccentPicker() {
 						<span className="sr-only">{name}</span>
 						<span
 							className={clsx(
-								"rounded-full bg-(--accent-light) inset-ring inset-ring-black/6 dark:bg-(--accent-dark)",
+								"rounded-full bg-(--accent) inset-ring inset-ring-black/6",
 								selected ? "size-7 sm:size-[18px]" : "size-8 sm:size-5",
 							)}
 						/>
 						{selected && (
-							<span className="absolute size-10 rounded-full inset-ring-2 inset-ring-(--accent-light) sm:size-7 dark:inset-ring-(--accent-dark)" />
+							<span className="absolute size-10 rounded-full inset-ring-2 inset-ring-(--accent) sm:size-7" />
 						)}
 					</label>
 				);

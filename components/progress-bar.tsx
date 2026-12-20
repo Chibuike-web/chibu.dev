@@ -68,10 +68,10 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 		<nav
 			data-js-only
 			aria-label="Case study sections"
-			className="progress-mount fixed bottom-4 left-1/2 z-[100] w-[calc(100%_-_2rem)] max-w-85 -translate-x-1/2 overflow-hidden rounded-3xl bg-background text-foreground shadow-lg ring-1 ring-border dark:bg-surface-raised dark:text-white has-[>button:focus-visible]:outline has-[>button:focus-visible]:outline-(--focus) has-[>button:focus-visible]:ring-4 has-[>button:focus-visible]:ring-(--focus-ring)"
+			className="progress-mount fixed bottom-4 left-1/2 z-[100] w-[calc(100%_-_2rem)] max-w-85 -translate-x-1/2 overflow-hidden rounded-3xl bg-background text-foreground shadow-[0_8px_24px_var(--panel-shadow)] ring-1 ring-border has-[>button:focus-visible]:outline has-[>button:focus-visible]:outline-(--focus) has-[>button:focus-visible]:ring-4 has-[>button:focus-visible]:ring-(--focus-ring)"
 		>
 			<button
-				className="sticky top-0 z-10 flex w-full cursor-pointer items-center justify-between gap-3 border border-transparent h-10 bg-background px-5 dark:bg-surface-raised text-left focus-visible:outline-none! focus-visible:shadow-none!"
+				className="sticky top-0 z-10 flex w-full cursor-pointer items-center justify-between gap-3 border border-transparent h-10 bg-background px-5 text-left focus-visible:outline-none! focus-visible:shadow-none!"
 				aria-expanded={isExpanded}
 				ref={toggleRef}
 				onClick={() => {
@@ -96,13 +96,16 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 				)}
 			>
 				<div className="min-h-0 overflow-hidden">
-					<ul className="flex flex-col gap-0.5 px-2 mt-1 pb-2 relative">
+					<ul className="relative isolate mt-1 flex flex-col gap-0.5 px-2 pb-2">
 						{items.map((item) => {
 							const isActive = item.id === activeSection;
 							return (
 								<li
 									key={item.id}
-									className="w-full rounded-full text-sm hover:bg-surface-muted dark:hover:bg-white/10"
+									className={clsx(
+										"w-full rounded-full text-sm",
+										!isActive && "hover:bg-surface-muted",
+									)}
 								>
 									<button
 										aria-current={isActive ? "location" : undefined}
@@ -120,7 +123,7 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 						})}
 						<li
 							aria-hidden="true"
-							className="absolute inset-x-2 top-0 h-9 rounded-full bg-surface-hover transition-transform duration-150 ease-out dark:bg-white/15"
+							className="absolute inset-x-2 top-0 -z-10 h-9 rounded-full bg-surface-hover transition-transform duration-150 ease-out"
 							style={{ transform: `translateY(${activeIndex * 38}px)` }}
 						/>
 					</ul>

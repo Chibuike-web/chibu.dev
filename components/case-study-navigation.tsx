@@ -8,7 +8,7 @@ export function CaseStudyNavigation({ items }: { items: { id: string; label: str
 			<noscript>
 				<nav
 					aria-label="Case study sections"
-					className="native-case-study-nav fixed bottom-4 left-1/2 z-[100] w-[calc(100%_-_2rem)] max-w-85 -translate-x-1/2 rounded-3xl bg-background text-foreground shadow-lg ring-1 ring-border dark:bg-surface-raised dark:text-white"
+					className="native-case-study-nav fixed bottom-4 left-1/2 z-[100] w-[calc(100%_-_2rem)] max-w-85 -translate-x-1/2 rounded-3xl bg-background text-foreground shadow-[0_8px_24px_var(--panel-shadow)] ring-1 ring-border"
 				>
 					<details>
 						<summary className="flex h-10 cursor-pointer list-none items-center justify-between rounded-3xl border border-transparent px-5">
@@ -20,7 +20,7 @@ export function CaseStudyNavigation({ items }: { items: { id: string; label: str
 								<li key={item.id}>
 									<a
 										href={`#${item.id}`}
-										className="flex h-9 items-center rounded-full px-3 text-sm hover:bg-surface-hover dark:hover:bg-white/10"
+										className="flex h-9 items-center rounded-full px-3 text-sm hover:bg-surface-hover"
 									>
 										{item.label}
 									</a>
