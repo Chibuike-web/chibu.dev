@@ -208,7 +208,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 									onClick={showPreviousImage}
 									disabled={previewIndex === 0}
 									aria-label="Previous image"
-									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-surface-raised/80 text-white transition-[background-color] duration-150 hover:bg-surface-raised disabled:cursor-default disabled:hover:bg-surface-raised/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:left-4"
+									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:left-4"
 								>
 									<ArrowLeft className="size-5" aria-hidden />
 								</motion.button>
@@ -241,7 +241,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 									onClick={showNextImage}
 									disabled={previewIndex === images.length - 1}
 									aria-label="Next image"
-									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-surface-raised/80 text-white transition-[background-color] duration-150 hover:bg-surface-raised disabled:cursor-default disabled:hover:bg-surface-raised/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:right-4"
+									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:right-4"
 								>
 									<ArrowRight className="size-5" aria-hidden />
 								</motion.button>

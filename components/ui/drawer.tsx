@@ -32,7 +32,7 @@ export function DrawerContent({
 			<BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end">
 				<BaseDrawer.Popup
 					className={clsx(
-						"-mb-12 flex w-full flex-col gap-4.5 rounded-t-3xl bg-background px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px)+3rem)] shadow-[0_-4px_24px_#0000001a] outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-swiping:select-none data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] motion-reduce:transition-none dark:shadow-[0_-4px_24px_#00000080]",
+						"-mb-12 flex w-full flex-col gap-4.5 rounded-t-3xl bg-background px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px)+3rem)] shadow-[0_-4px_24px_var(--panel-shadow)] outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-swiping:select-none data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] motion-reduce:transition-none",
 						className,
 					)}
 					{...props}

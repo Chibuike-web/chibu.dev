@@ -23,7 +23,7 @@ export function PopoverContent({
 			<BasePopover.Positioner side={side} align={align} sideOffset={sideOffset} className="z-40">
 				<BasePopover.Popup
 					className={clsx(
-						"origin-(--transform-origin) border border-border bg-background shadow-[0_8px_24px_#0000001a] outline-none transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.19,1,0.22,1)] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none dark:shadow-[0_8px_24px_#00000080]",
+						"origin-(--transform-origin) border border-border bg-background shadow-[0_8px_24px_var(--panel-shadow)] outline-none transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.19,1,0.22,1)] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
 						compact ? "rounded-[20px] p-1.5" : "rounded-[26px] p-3.5",
 						className,
 					)}
