@@ -36,6 +36,7 @@ try {
 	applyTheme();
 	const accent = window.localStorage.getItem("accent");
 	if (${JSON.stringify(tintedAccents)}.includes(accent)) root.dataset.accent = accent;
+	else window.localStorage.removeItem("accent");
 	media.addEventListener("change", applyTheme);
 } catch (_) {}
 `;
