@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { tintedAccents } from "@/lib/accents";
 import { homepageDescription } from "@/lib/metadata";
 import "./globals.css";
 
@@ -34,7 +35,7 @@ try {
 	root.dataset.theme = window.localStorage.getItem("theme") ?? "system";
 	applyTheme();
 	const accent = window.localStorage.getItem("accent");
-	if (accent) root.dataset.accent = accent;
+	if (${JSON.stringify(tintedAccents)}.includes(accent)) root.dataset.accent = accent;
 	media.addEventListener("change", applyTheme);
 } catch (_) {}
 `;

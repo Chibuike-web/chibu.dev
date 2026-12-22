@@ -12,21 +12,11 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { LogoIcon } from "@/icons/logo-icon";
+import { tintedAccents } from "@/lib/accents";
 import { playSound } from "@/lib/sound";
 import { clsx } from "cn/lite";
 
-const accents = [
-	"graphite",
-	"blue",
-	"green",
-	"amber",
-	"red",
-	"purple",
-	"pink",
-	"teal",
-	"sky",
-	"brown",
-] as const;
+const accents = ["graphite", ...tintedAccents] as const;
 type Accent = (typeof accents)[number];
 
 // The name is a heading, which can't go inside a button, so the button's ::after stretches over the whole profile instead.
