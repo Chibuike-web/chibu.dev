@@ -39,7 +39,6 @@
 	--green-muted: light-dark(oklch(55% 0.14 145 / 30%), oklch(76% 0.13 154 / 24%));
 
 	--accent: var(--foreground);
-	--accent-soft: var(--surface-muted);
 	--focus: var(--muted-foreground);
 	--focus-ring: var(--ring);
 
@@ -118,7 +117,6 @@
 	--surface-muted: light-dark(oklch(93.5% 0.032 var(--hue)), oklch(29.5% 0.04 var(--hue)));
 	--surface-hover: light-dark(oklch(90.5% 0.047 var(--hue)), oklch(35.5% 0.051 var(--hue)));
 	--border: light-dark(oklch(85.5% 0.054 var(--hue)), oklch(42% 0.052 var(--hue)));
-	--accent-soft: var(--surface-muted);
 	--focus: var(--accent);
 	--focus-ring: color-mix(in srgb, var(--accent) 20%, transparent);
 }
@@ -145,7 +143,6 @@ label:has(:focus-visible) {
 	--color-surface-hover: var(--surface-hover);
 	--color-surface-muted: var(--surface-muted);
 	--color-accent: var(--accent);
-	--color-accent-soft: var(--accent-soft);
 
 	--color-blue: var(--blue);
 	--color-blue-muted: var(--blue-muted);
