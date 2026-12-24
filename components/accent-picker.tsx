@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import profilePhoto from "@/assets/profile.jpg";
 import {
 	Drawer,
 	DrawerCloseButton,
@@ -11,7 +13,6 @@ import {
 } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { LogoIcon } from "@/icons/logo-icon";
 import { tintedAccents } from "@/lib/accents";
 import { playSound } from "@/lib/sound";
 import { clsx } from "cn/lite";
@@ -21,7 +22,7 @@ type Accent = (typeof accents)[number];
 
 // The name is a heading, which can't go inside a button, so the button's ::after stretches over the whole profile instead.
 const triggerClass =
-	"flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent-soft text-accent after:absolute after:inset-0 after:rounded-full";
+	"size-12 shrink-0 cursor-pointer rounded-full after:absolute after:inset-0 after:rounded-full";
 
 function onOpenChange(open: boolean) {
 	if (open) playSound("open");
@@ -88,7 +89,14 @@ export function AccentPicker() {
 			{isDesktop ? (
 				<Popover onOpenChange={onOpenChange}>
 					<PopoverTrigger aria-label="Change accent colour" className={triggerClass}>
-						<LogoIcon />
+						<Image
+							src={profilePhoto}
+							alt=""
+							width={48}
+							height={48}
+							loading="eager"
+							className="rounded-full"
+						/>
 					</PopoverTrigger>
 					<PopoverContent align="start" sideOffset={10} compact>
 						{swatches}
@@ -97,7 +105,14 @@ export function AccentPicker() {
 			) : (
 				<Drawer onOpenChange={onOpenChange}>
 					<DrawerTrigger aria-label="Change accent colour" className={triggerClass}>
-						<LogoIcon />
+						<Image
+							src={profilePhoto}
+							alt=""
+							width={48}
+							height={48}
+							loading="eager"
+							className="rounded-full"
+						/>
 					</DrawerTrigger>
 					<DrawerContent>
 						<div className="flex items-start justify-between">
