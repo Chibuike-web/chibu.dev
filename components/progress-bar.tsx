@@ -30,23 +30,24 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 	const activeIndex = items.findIndex((a) => a.id === activeSection);
 
 	useEffect(() => {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						setActiveSection(entry.target.id);
-					}
-				}
-			},
-			{ rootMargin: "0px 0px -80% 0px", threshold: 0 },
-		);
-		for (const item of items) {
-			const section = document.getElementById(item.id);
-			if (section) {
-				observer.observe(section);
-			}
-		}
-		return () => observer.disconnect();
+		const updateActiveSection = () => {
+			const isAtPageEnd =
+				window.scrollY > 0 &&
+				window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+			const reachedSection = items.findLast((item) => {
+				const section = document.getElementById(item.id);
+				return section && section.getBoundingClientRect().top <= window.innerHeight * 0.2;
+			});
+			const currentSection = isAtPageEnd ? items[items.length - 1] : (reachedSection ?? items[0]);
+			setActiveSection(currentSection.id);
+		};
+		updateActiveSection();
+		window.addEventListener("scroll", updateActiveSection, { passive: true });
+		window.addEventListener("resize", updateActiveSection);
+		return () => {
+			window.removeEventListener("scroll", updateActiveSection);
+			window.removeEventListener("resize", updateActiveSection);
+		};
 	}, [items]);
 
 	useEffect(() => {
@@ -96,7 +97,7 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 				)}
 			>
 				<div className="min-h-0 overflow-hidden">
-					<ul className="relative isolate mt-1 flex flex-col gap-0.5 px-2 pb-2">
+					<ul className="relative isolate mt-1 flex max-h-[60vh] flex-col gap-0.5 overflow-y-auto px-2 pb-2">
 						{items.map((item) => {
 							const isActive = item.id === activeSection;
 							return (
@@ -114,6 +115,7 @@ export function ProgressBar({ items }: { items: { id: string; label: string }[] 
 											const section = document.getElementById(item.id);
 											section?.scrollIntoView();
 											section?.focus({ preventScroll: true });
+											if (window.innerWidth < 768) setToggledExpanded(false);
 										}}
 									>
 										{item.label}
