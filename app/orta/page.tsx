@@ -298,10 +298,10 @@ export default function OrtaPage() {
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={patientRecordsTransferImages} width={3000} height={1800} />
 			</section>
-			<CaseStudyLink href="/knowledge-ci" className="case-study-nav-card">
+			<CaseStudyLink href="/ledgerly" className="case-study-nav-card">
 				<div className="flex flex-col gap-3">
 					<p className="text-muted-foreground font-medium no-line-height">Next</p>
-					<p className="text-foreground font-medium no-line-height">Knowledge CI</p>
+					<p className="text-foreground font-medium no-line-height">Ledgerly</p>
 				</div>
 				<ArrowUpRight className="size-6" />
 			</CaseStudyLink>

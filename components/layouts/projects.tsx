@@ -28,13 +28,6 @@ const projects: Project[] = [
 		image: ortaThumbnail,
 	},
 	{
-		href: "/knowledge-ci",
-		name: "Knowledge CI",
-		description: "Content checks for Sanity Knowledge Bases",
-		image: knowledgeCiThumbnail,
-		darkImage: knowledgeCiDarkThumbnail,
-	},
-	{
 		href: "/ledgerly",
 		name: "Ledgerly",
 		description: "Expense tracking and reports",
@@ -47,6 +40,13 @@ const projects: Project[] = [
 		description: "Task planning with an assistant",
 		image: synctaskThumbnail,
 		darkImage: synctaskDarkThumbnail,
+	},
+	{
+		href: "/knowledge-ci",
+		name: "Knowledge CI",
+		description: "Content checks for Sanity Knowledge Bases",
+		image: knowledgeCiThumbnail,
+		darkImage: knowledgeCiDarkThumbnail,
 	},
 ];
 

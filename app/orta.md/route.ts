@@ -41,7 +41,7 @@ Orta provides a structured transfer process. Staff select the patient’s record
 
 ## Next
 
-- [Knowledge CI](https://chibu.dev/knowledge-ci.md)
+- [Ledgerly](https://chibu.dev/ledgerly.md)
 `;
 
 export function GET() {

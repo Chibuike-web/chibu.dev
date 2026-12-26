@@ -41,9 +41,9 @@ The screen opens with one line saying whether the Knowledge Base can be trusted,
 
 Settings holds the Sanity token, the AI key, and MCP setup for Claude Code, Cursor, and Codex. Tokens stay encrypted on the backend, because anything kept in Studio reaches every Studio user.
 
-## Next
+## Previous
 
-- [Ledgerly](https://chibu.dev/ledgerly.md)
+- [SyncTask](https://chibu.dev/synctask.md)
 `;
 
 export function GET() {

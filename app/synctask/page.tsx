@@ -3,7 +3,7 @@ import { CaseStudyLink, CaseStudyReveal } from "@/components/case-study-reveal";
 import { BackToHome } from "@/components/layouts/back-to-home";
 import { ZoomableImageGroup } from "@/components/zoomable-image-group";
 import { cn } from "@/lib/utils";
-import { ArrowUpLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import workspaceLight from "@/assets/synctask/workspace-light.webp";
 import workspaceDark from "@/assets/synctask/workspace-dark.webp";
 import detailsLight from "@/assets/synctask/details-light.webp";
@@ -237,13 +237,12 @@ export default function SyncTaskPage() {
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={assistantImages} width={2880} height={1800} />
 			</section>
-			<CaseStudyLink href="/ledgerly" className="case-study-nav-card">
-				<ArrowUpLeft className="size-6" />
-
-				<div className="flex flex-col items-end gap-3">
-					<p className="text-muted-foreground font-medium no-line-height">Previous</p>
-					<p className="text-foreground font-medium no-line-height">Ledgerly</p>
+			<CaseStudyLink href="/knowledge-ci" className="case-study-nav-card">
+				<div className="flex flex-col gap-3">
+					<p className="text-muted-foreground font-medium no-line-height">Next</p>
+					<p className="text-foreground font-medium no-line-height">Knowledge CI</p>
 				</div>
+				<ArrowUpRight className="size-6" />
 			</CaseStudyLink>
 			<CaseStudyNavigation items={navItems} />
 		</main>

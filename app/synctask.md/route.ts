@@ -31,9 +31,9 @@ It adds a single task straight away and offers Undo. It always asks before it de
 
 It can read other apps, such as Google Calendar, and AI apps such as Claude can use SyncTask. You choose what each one can read or change, and what the assistant must ask you about first.
 
-## Previous
+## Next
 
-- [Ledgerly](https://chibu.dev/ledgerly.md)
+- [Knowledge CI](https://chibu.dev/knowledge-ci.md)
 `;
 
 export function GET() {

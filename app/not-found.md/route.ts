@@ -4,9 +4,9 @@ There is no page at this address. These are the pages on chibu.dev:
 
 - [Home](https://chibu.dev/)
 - [Orta](https://chibu.dev/orta)
-- [Knowledge CI](https://chibu.dev/knowledge-ci)
 - [Ledgerly](https://chibu.dev/ledgerly)
 - [SyncTask](https://chibu.dev/synctask)
+- [Knowledge CI](https://chibu.dev/knowledge-ci)
 - [llms.txt](https://chibu.dev/llms.txt)
 `;
 

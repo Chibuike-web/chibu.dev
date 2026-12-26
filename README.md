@@ -1,6 +1,6 @@
 # chibu.dev
 
-My personal portfolio as a product engineer, featuring my experience and case studies for Orta, Knowledge CI, Ledgerly and SyncTask.
+My personal portfolio as a product engineer, featuring my experience and case studies for Orta, Ledgerly, SyncTask and Knowledge CI.
 
 **Live website:** [chibu.dev](https://chibu.dev)
 
