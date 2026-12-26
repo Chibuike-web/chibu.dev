@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CaseStudyLink, CaseStudyReveal } from "@/components/case-study-reveal";
 import { BackToHome } from "@/components/layouts/back-to-home";
 import { ZoomableImageGroup } from "@/components/zoomable-image-group";
@@ -253,23 +252,13 @@ export default function LedgerlyPage() {
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
 					Budgets and Reports
 				</CaseStudyReveal>
-				<CaseStudyReveal
-					siblingIndex={1}
-					className="w-full mb-6 overflow-hidden rounded-xl ring ring-surface-hover isolate"
-				>
-					<Image
-						src={reportsLight}
-						unoptimized
-						alt={reportsAlt}
-						className="h-auto w-full dark:hidden"
+				<div className="mb-6">
+					<ZoomableImageGroup
+						images={[{ src: reportsLight, darkSrc: reportsDark, alt: reportsAlt }]}
+						width={reportsLight.width}
+						height={reportsLight.height}
 					/>
-					<Image
-						src={reportsDark}
-						unoptimized
-						alt={reportsAlt}
-						className="hidden h-auto w-full dark:block"
-					/>
-				</CaseStudyReveal>
+				</div>
 				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-3")}>
 					You can set a budget for the month and a limit for each category. Ledgerly tells you when
 					you are spending too fast, while there is still time to adjust.
