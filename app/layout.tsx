@@ -21,7 +21,7 @@ const sans = localFont({
 });
 
 const themeInitScript = String.raw`
-try {
+(() => {
 	const root = document.documentElement;
 	const media = window.matchMedia("(prefers-color-scheme: dark)");
 	const applyTheme = () => {
@@ -32,13 +32,17 @@ try {
 		root.classList.toggle("light", !shouldUseDark);
 	};
 
-	root.dataset.theme = window.localStorage.getItem("theme") ?? "system";
+	root.dataset.theme = "system";
+	try {
+		const theme = window.localStorage.getItem("theme");
+		if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+		const accent = window.localStorage.getItem("accent");
+		if (${JSON.stringify(tintedAccents)}.includes(accent)) root.dataset.accent = accent;
+		else window.localStorage.removeItem("accent");
+	} catch {}
 	applyTheme();
-	const accent = window.localStorage.getItem("accent");
-	if (${JSON.stringify(tintedAccents)}.includes(accent)) root.dataset.accent = accent;
-	else window.localStorage.removeItem("accent");
 	media.addEventListener("change", applyTheme);
-} catch (_) {}
+})();
 `;
 
 export const metadata: Metadata = {

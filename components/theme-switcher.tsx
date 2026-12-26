@@ -16,11 +16,13 @@ const setTheme = (theme: (typeof themes)[number]["value"]) => {
 		theme === "dark" ||
 		(theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-	if (theme === "system") window.localStorage.removeItem("theme");
-	else window.localStorage.setItem("theme", theme);
 	root.dataset.theme = theme;
 	root.classList.toggle("dark", shouldUseDark);
 	root.classList.toggle("light", !shouldUseDark);
+	try {
+		if (theme === "system") window.localStorage.removeItem("theme");
+		else window.localStorage.setItem("theme", theme);
+	} catch {}
 	playSound("toggle", "normal");
 };
 
