@@ -47,6 +47,26 @@ const nextConfig: NextConfig = {
 					},
 				],
 			},
+			{
+				source: "/ledgerly",
+				headers: [
+					{
+						key: "Link",
+						value:
+							'</sitemap.xml>; rel="sitemap", </ledgerly.md>; rel="alternate"; type="text/markdown"',
+					},
+				],
+			},
+			{
+				source: "/synctask",
+				headers: [
+					{
+						key: "Link",
+						value:
+							'</sitemap.xml>; rel="sitemap", </synctask.md>; rel="alternate"; type="text/markdown"',
+					},
+				],
+			},
 		];
 	},
 	async rewrites() {

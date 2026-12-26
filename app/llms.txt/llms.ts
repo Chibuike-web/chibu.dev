@@ -6,6 +6,8 @@ export const portfolioMarkdown = (engineering = "frontend engineering") => `# Ch
 
 - [Orta](https://chibu.dev/orta): A healthcare platform that turns paper, PDF, and image medical records into structured patient data and transfers them between hospitals with patient approval. Designed and built end to end.
 - [Knowledge CI](https://chibu.dev/knowledge-ci): A Sanity Studio tool that rebuilds a Knowledge Base after every publish and shows editors which conflicts need a decision.
+- [Ledgerly](https://chibu.dev/ledgerly): An expense tracker with charts that show unfinished months, budget changes, and unusual days.
+- [SyncTask](https://chibu.dev/synctask): A task planner that shows how busy each day is, with a designed assistant that asks before it changes several tasks.
 
 ## Contact
 

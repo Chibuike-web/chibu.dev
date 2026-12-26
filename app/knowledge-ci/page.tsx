@@ -4,7 +4,7 @@ import { BackToHome } from "@/components/layouts/back-to-home";
 import { LoopVideo } from "@/components/loop-video";
 import { ZoomableImageGroup } from "@/components/zoomable-image-group";
 import { cn } from "@/lib/utils";
-import { ArrowUpLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import runningLight from "@/assets/knowledge-ci/running-light.webp";
 import runningDark from "@/assets/knowledge-ci/running-dark.webp";
 import decisionLight from "@/assets/knowledge-ci/decision-light.webp";
@@ -143,7 +143,11 @@ export default function KnowledgeCiPage() {
 				siblingIndex={1}
 				className="mt-16 mb-8 md:mt-22 flex flex-col gap-3"
 			>
-				<h1 id="overview" className="text-[1.125rem] font-semibold tight text-balance">
+				<h1
+					id="overview"
+					tabIndex={-1}
+					className="text-[1.125rem] font-semibold tight text-balance outline-none"
+				>
 					Knowledge CI
 				</h1>
 				<p className="text-[1rem] font-medium text-muted-foreground text-balance tight no-line-height">
@@ -241,13 +245,12 @@ export default function KnowledgeCiPage() {
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={screenImages} width={2560} height={1600} />
 			</section>
-			<CaseStudyLink href="/orta" className="case-study-nav-card">
-				<ArrowUpLeft className="size-6" />
-
-				<div className="flex flex-col items-end gap-3">
-					<p className="text-muted-foreground font-medium no-line-height">Previous</p>
-					<p className="text-foreground font-medium no-line-height">Orta</p>
+			<CaseStudyLink href="/ledgerly" className="case-study-nav-card">
+				<div className="flex flex-col gap-3">
+					<p className="text-muted-foreground font-medium no-line-height">Next</p>
+					<p className="text-foreground font-medium no-line-height">Ledgerly</p>
 				</div>
+				<ArrowUpRight className="size-6" />
 			</CaseStudyLink>
 			<CaseStudyNavigation items={navItems} />
 		</main>

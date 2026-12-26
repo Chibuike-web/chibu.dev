@@ -1,6 +1,6 @@
 # chibu.dev
 
-My personal portfolio as a product engineer, featuring my experience and case studies for Orta and Knowledge CI.
+My personal portfolio as a product engineer, featuring my experience and case studies for Orta, Knowledge CI, Ledgerly and SyncTask.
 
 **Live website:** [chibu.dev](https://chibu.dev)
 
@@ -23,7 +23,7 @@ With JavaScript disabled, the site keeps readable content, CSS theme switching, 
 The site is set up so agents can read and use it without scraping the page.
 
 - `/llms.txt` gives a markdown summary, the case studies, contact links and the resume.
-- `/index.md`, `/orta.md` and `/knowledge-ci.md` serve each page as markdown with a frontmatter block. Requests with `Accept: text/markdown` to `/`, `/orta` or `/knowledge-ci` get the same markdown, and unknown paths return a markdown 404.
+- `/index.md`, `/orta.md`, `/knowledge-ci.md`, `/ledgerly.md` and `/synctask.md` serve each page as markdown with a frontmatter block. Requests with `Accept: text/markdown` to `/`, `/orta`, `/knowledge-ci`, `/ledgerly` or `/synctask` get the same markdown, and unknown paths return a markdown 404.
 - Each page sends a `Link` header pointing to the sitemap and its markdown version.
 - The homepage includes `Person` JSON-LD with work, skills and profile links.
 - `/.well-known/agent-skills/index.json` lists one skill, `about-chibuike`, with a SHA-256 digest of its `SKILL.md`.
