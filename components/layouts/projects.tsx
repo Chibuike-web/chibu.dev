@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ortaThumbnail from "../../assets/thumbnails/light/orta-project-thumbnail.png";
 import knowledgeCiThumbnail from "../../assets/thumbnails/light/knowledge-ci-project-thumbnail.png";
+import ledgerlyThumbnail from "../../assets/thumbnails/light/ledgerly-project-thumbnail.png";
+import synctaskThumbnail from "../../assets/thumbnails/light/synctask-project-thumbnail.png";
 
 const projects = [
 	{
@@ -15,6 +17,18 @@ const projects = [
 		name: "Knowledge CI",
 		description: "Content checks for Sanity Knowledge Bases",
 		image: knowledgeCiThumbnail,
+	},
+	{
+		href: "/ledgerly",
+		name: "Ledgerly",
+		description: "Expense tracking and reports",
+		image: ledgerlyThumbnail,
+	},
+	{
+		href: "/synctask",
+		name: "SyncTask",
+		description: "Task planning with an assistant",
+		image: synctaskThumbnail,
 	},
 ] as const;
 

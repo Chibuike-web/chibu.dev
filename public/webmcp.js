@@ -21,7 +21,7 @@ if (modelContext) {
 			properties: {
 				slug: {
 					type: "string",
-					enum: ["orta", "knowledge-ci"],
+					enum: ["orta", "knowledge-ci", "ledgerly", "synctask"],
 					description: "Which case study to read.",
 				},
 			},

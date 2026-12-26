@@ -143,7 +143,11 @@ export default function OrtaPage() {
 				siblingIndex={1}
 				className="mt-16 mb-8 md:mt-22 flex flex-col gap-3"
 			>
-				<h1 id="overview" className="text-[1.125rem] font-semibold tight text-balance">
+				<h1
+					id="overview"
+					tabIndex={-1}
+					className="text-[1.125rem] font-semibold tight text-balance outline-none"
+				>
 					Orta
 				</h1>
 				<p className="text-[1rem] font-medium text-muted-foreground text-balance tight no-line-height">

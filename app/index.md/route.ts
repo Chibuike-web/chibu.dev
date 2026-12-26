@@ -5,7 +5,7 @@ const markdown = `---
 title: Chibuike Maduabuchi
 description: ${homepageDescription}
 canonical: https://chibu.dev/
-last_updated: 2026-12-13
+last_updated: 2026-12-26
 ---
 
 ${portfolioMarkdown("engineering")}`;

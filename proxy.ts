@@ -5,6 +5,8 @@ const markdownRoutes = new Map([
 	["/", "/index.md"],
 	["/orta", "/orta.md"],
 	["/knowledge-ci", "/knowledge-ci.md"],
+	["/ledgerly", "/ledgerly.md"],
+	["/synctask", "/synctask.md"],
 ]);
 const markdownMediaType = "text/markdown; charset=utf-8";
 const markdownFallbackHeader = "x-portfolio-markdown";
@@ -41,6 +43,8 @@ export const config = {
 		"/",
 		"/orta",
 		"/knowledge-ci",
+		"/ledgerly",
+		"/synctask",
 		{
 			source: "/:path*",
 			has: [
