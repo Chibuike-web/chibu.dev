@@ -7,7 +7,7 @@ const experience = [
 		title: "Forward Deployed Engineer at Roboto Studio",
 		href: "https://robotostudio.com",
 		description:
-			"Currently building web experiences with React, Next.js, TypeScript, and Sanity. Redesigned and built the interfaces for the site search dialog and Ask a question widget on robotostudio.com. Translating Figma designs into reusable interfaces, with close attention to accessibility, motion, and performance.",
+			"I build and ship web products using React, Next.js, TypeScript, and Sanity. I prototype new ideas and build internal tools that help Roboto Studio evolve as an AI-native company. I also work directly with clients to understand their needs and translate them into working software.",
 	},
 	{
 		start: "2024",
