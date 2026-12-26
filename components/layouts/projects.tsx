@@ -30,7 +30,7 @@ const projects: Project[] = [
 	{
 		href: "/ledgerly",
 		name: "Ledgerly",
-		description: "Expense tracking and reports",
+		description: "Personal finance and budgeting",
 		image: ledgerlyThumbnail,
 		darkImage: ledgerlyDarkThumbnail,
 	},

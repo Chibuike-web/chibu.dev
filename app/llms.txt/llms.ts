@@ -5,8 +5,8 @@ export const portfolioMarkdown = (engineering = "frontend engineering") => `# Ch
 ## Case studies
 
 - [Orta](https://chibu.dev/orta): A healthcare platform that turns paper, PDF, and image medical records into structured patient data and transfers them between hospitals with patient approval. Designed and built end to end.
-- [Ledgerly](https://chibu.dev/ledgerly): An expense tracker with charts that show unfinished months, budget changes, and unusual days.
-- [SyncTask](https://chibu.dev/synctask): A task planner that shows how busy each day is, with a designed assistant that asks before it changes several tasks.
+- [Ledgerly](https://chibu.dev/ledgerly): A personal expense tracker for understanding where money goes and how spending compares with a budget.
+- [SyncTask](https://chibu.dev/synctask): A task management app that combines scheduling, workload visualisation, and an AI assistant.
 - [Knowledge CI](https://chibu.dev/knowledge-ci): A Sanity Studio tool that rebuilds a Knowledge Base after every publish and shows editors which conflicts need a decision.
 
 ## Contact

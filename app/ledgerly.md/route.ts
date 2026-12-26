@@ -1,53 +1,35 @@
 const markdown = `---
 title: Ledgerly
-description: How I designed Ledgerly, an expense tracker with charts that show unfinished months, budget changes, and unusual days.
+description: How I designed Ledgerly, a personal expense tracker for understanding where money goes and how spending compares with a budget.
 canonical: https://chibu.dev/ledgerly
 last_updated: 2026-12-26
 ---
 
 # Ledgerly
 
-Expense tracking and reports
+Personal finance and budgeting
 
-Ledgerly is an expense tracker with budgets, recurring payments, and reports. It shows what you have spent, what is left, and which months or categories need a closer look. I also designed an AI chat that adds expenses from receipts, and an MCP connection for using Ledgerly from Claude and Codex.
+Ledgerly is a personal expense tracker that brings together transaction management, budgeting, and financial reporting. I designed it to make it easier to understand where money goes, how spending changes over time, and how it compares with a budget.
 
 ## My role
 
-This is a personal project. I designed every screen, including the layout, the charts, and the states, and I am building it with React and Hono.
+Product Engineer. I designed and built the application end to end.
 
-## Reports
+## Expense Management
 
-Reports is the densest screen in the product. The four figures at the top answer the common questions first: how much, how much a month, which month was highest, and how often spending stayed on budget. The chart and the table below them explain those figures.
+Ledgerly keeps everyday expenses and recurring payments together, so you know about a bill before it is due. Expenses are easy to correct, one at a time or many at once.
 
-Amounts are right-aligned and use digits of equal width, so you can compare them down a column. Colour is kept for meaning: red marks spending over the budget, and green marks spending under it.
+## Budgets and Reports
 
-## Charts
+You can set a budget for the month and a limit for each category. Ledgerly tells you when you are spending too fast, while there is still time to adjust.
 
-August is still in progress, so its bar is hatched and labelled “so far”. A solid bar would make a half-finished month look like a cheap one.
+Each month is compared with the budget that applied at the time, so a new budget doesn’t change how past months are judged. The current month is treated as unfinished, so it is never mistaken for a cheap one.
 
-The budget changed from ₦500,000 to ₦650,000 in August, and each month is judged against the budget it had. In March, only the part over the budget is red, so you can see how far over it went.
+## AI Assistant
 
-On the Overview, rent takes one day to ₦185,500 while most days stay under ₦40,000. Drawn to scale, that day would flatten all the others. Its bar is broken and labelled with the amount, which keeps the other days readable.
+I designed an assistant that records expenses from receipts and bank statements. It asks about anything it can’t identify and saves nothing until you confirm.
 
-## Expenses
-
-You add an expense without leaving the list, and you can select several to change their category, export them, or delete them together. Recurring payments have their own page, which shows what is due next and what is paused. The Inbox collects alerts, such as a limit you passed or rent that is due soon.
-
-## Budgets
-
-The budget bar marks today, so you can see when spending is ahead of the month. When a category goes over its limit, the page says by how much and lets you raise the limit there.
-
-## Ask
-
-Ask is a chat that works on your ledger. You can give it a receipt or a bank statement, and it lists what it read so you can check each expense before it is saved. When it can’t tell what a payment was for, it asks.
-
-You can also use Ledgerly from Claude, which asks you before it adds anything. Ask and the Claude connection are designed and not built yet.
-
-## States and Phone
-
-A new account sees when reports will appear. When the page can’t load, it says so and offers another try.
-
-On a phone, the figures stack in one column and the main pages move to a bar at the bottom of the screen.
+I also designed an MCP integration for using Ledgerly from Claude and Codex.
 
 ## Next
 

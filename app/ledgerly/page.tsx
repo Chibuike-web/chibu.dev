@@ -47,10 +47,10 @@ import askPhoneDark from "@/assets/ledgerly/ask-phone-dark.webp";
 import { CaseStudyNavigation } from "@/components/case-study-navigation";
 
 export const metadata: Metadata = {
-	title: "Ledgerly: Expense Tracking and Reports",
+	title: "Ledgerly: Personal Finance and Budgeting",
 	alternates: { canonical: "/ledgerly", types: { "text/markdown": "/ledgerly.md" } },
 	description:
-		"How I designed Ledgerly, an expense tracker with charts that show unfinished months, budget changes, and unusual days.",
+		"How I designed Ledgerly, a personal expense tracker for understanding where money goes and how spending compares with a budget.",
 	openGraph: {
 		url: "/ledgerly",
 		siteName: "Chibuike Maduabuchi",
@@ -65,18 +65,6 @@ const headingClass = "font-medium tight text-balance";
 const bodyClass = "font-medium tight text-muted-foreground text-pretty";
 const reportsAlt =
 	"Ledgerly Reports screen with total spent, a monthly spending chart against the budget, the top categories, and a month by month table";
-const chartImages = [
-	{
-		src: categoriesLight,
-		darkSrc: categoriesDark,
-		alt: "Reports screen with each month split into housing, food, transport, utilities, and lifestyle",
-	},
-	{
-		src: overviewLight,
-		darkSrc: overviewDark,
-		alt: "Overview screen with a daily spending chart where the ₦185,500 rent day has a broken bar and today is hatched",
-	},
-];
 const expenseImages = [
 	{
 		src: expenseAddLight,
@@ -99,7 +87,17 @@ const expenseImages = [
 		alt: "Inbox with alerts for a limit that was passed, rent that is due, and a weekly summary",
 	},
 ];
-const budgetImages = [
+const budgetAndReportImages = [
+	{
+		src: categoriesLight,
+		darkSrc: categoriesDark,
+		alt: "Reports screen with each month split into housing, food, transport, utilities, and lifestyle",
+	},
+	{
+		src: overviewLight,
+		darkSrc: overviewDark,
+		alt: "Overview screen with a daily spending chart where the ₦185,500 rent day has a broken bar and today is hatched",
+	},
 	{
 		src: budgetOverLight,
 		darkSrc: budgetOverDark,
@@ -172,28 +170,16 @@ const navItems = [
 		label: "Overview",
 	},
 	{
-		id: "reports",
-		label: "Reports",
+		id: "expense-management",
+		label: "Expense Management",
 	},
 	{
-		id: "charts",
-		label: "Charts",
+		id: "budgets-and-reports",
+		label: "Budgets and Reports",
 	},
 	{
-		id: "expenses",
-		label: "Expenses",
-	},
-	{
-		id: "budgets",
-		label: "Budgets",
-	},
-	{
-		id: "ask",
-		label: "Ask",
-	},
-	{
-		id: "states-and-phone",
-		label: "States and Phone",
+		id: "ai-assistant",
+		label: "AI Assistant",
 	},
 ];
 
@@ -203,7 +189,7 @@ export default function LedgerlyPage() {
 		"@type": "Article",
 		headline: "Ledgerly",
 		description:
-			"How I designed Ledgerly, an expense tracker with charts that show unfinished months, budget changes, and unusual days.",
+			"How I designed Ledgerly, a personal expense tracker for understanding where money goes and how spending compares with a budget.",
 		url: "https://chibu.dev/ledgerly",
 		image: "https://chibu.dev/ledgerly/opengraph-image.jpg",
 		datePublished: "2026-12-26",
@@ -237,27 +223,35 @@ export default function LedgerlyPage() {
 					Ledgerly
 				</h1>
 				<p className="text-[1rem] font-medium text-muted-foreground text-balance tight no-line-height">
-					Expense tracking and reports
+					Personal finance and budgeting
 				</p>
 			</CaseStudyReveal>
 			<section className="mb-22 flex flex-col gap-6">
 				<CaseStudyReveal as="p" siblingIndex={2} className="font-medium tight text-pretty">
-					Ledgerly is an expense tracker with budgets, recurring payments, and reports. It shows
-					what you have spent, what is left, and which months or categories need a closer look. I
-					also designed an AI chat that adds expenses from receipts, and an MCP connection for using
-					Ledgerly from Claude and Codex.
+					Ledgerly is a personal expense tracker that brings together transaction management,
+					budgeting, and financial reporting. I designed it to make it easier to understand where
+					money goes, how spending changes over time, and how it compares with a budget.
 				</CaseStudyReveal>
 				<CaseStudyReveal siblingIndex={3} className="flex flex-col gap-2">
 					<h2 className={headingClass}>My role</h2>
 					<p className={bodyClass}>
-						This is a personal project. I designed every screen, including the layout, the charts,
-						and the states, and I am building it with React and Hono.
+						Product Engineer. I designed and built the application end to end.
 					</p>
 				</CaseStudyReveal>
 			</section>
-			<section id="reports" tabIndex={-1} className="outline-none">
+			<section id="expense-management" tabIndex={-1} className="outline-none">
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Reports
+					Expense Management
+				</CaseStudyReveal>
+				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-6")}>
+					Ledgerly keeps everyday expenses and recurring payments together, so you know about a bill
+					before it is due. Expenses are easy to correct, one at a time or many at once.
+				</CaseStudyReveal>
+				<ZoomableImageGroup images={expenseImages} width={2880} height={1800} />
+			</section>
+			<section id="budgets-and-reports" tabIndex={-1} className="mt-22 outline-none">
+				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
+					Budgets and Reports
 				</CaseStudyReveal>
 				<CaseStudyReveal
 					siblingIndex={1}
@@ -277,86 +271,30 @@ export default function LedgerlyPage() {
 					/>
 				</CaseStudyReveal>
 				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-3")}>
-					Reports is the densest screen in the product. The four figures at the top answer the
-					common questions first: how much, how much a month, which month was highest, and how often
-					spending stayed on budget. The chart and the table below them explain those figures.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={3} className={bodyClass}>
-					Amounts are right-aligned and use digits of equal width, so you can compare them down a
-					column. Colour is kept for meaning: red marks spending over the budget, and green marks
-					spending under it.
-				</CaseStudyReveal>
-			</section>
-			<section id="charts" tabIndex={-1} className="mt-22 outline-none">
-				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Charts
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
-					August is still in progress, so its bar is hatched and labelled “so far”. A solid bar
-					would make a half-finished month look like a cheap one.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-3")}>
-					The budget changed from ₦500,000 to ₦650,000 in August, and each month is judged against
-					the budget it had. In March, only the part over the budget is red, so you can see how far
-					over it went.
+					You can set a budget for the month and a limit for each category. Ledgerly tells you when
+					you are spending too fast, while there is still time to adjust.
 				</CaseStudyReveal>
 				<CaseStudyReveal as="p" siblingIndex={3} className={cn(bodyClass, "mb-6")}>
-					On the Overview, rent takes one day to ₦185,500 while most days stay under ₦40,000. Drawn
-					to scale, that day would flatten all the others. Its bar is broken and labelled with the
-					amount, which keeps the other days readable.
+					Each month is compared with the budget that applied at the time, so a new budget doesn’t
+					change how past months are judged. The current month is treated as unfinished, so it is
+					never mistaken for a cheap one.
 				</CaseStudyReveal>
-				<ZoomableImageGroup images={chartImages} width={2880} height={1800} />
+				<ZoomableImageGroup images={budgetAndReportImages} width={2880} height={1800} />
 			</section>
-			<section id="expenses" tabIndex={-1} className="mt-22 outline-none">
+			<section id="ai-assistant" tabIndex={-1} className="mt-22 outline-none">
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Expenses
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-6")}>
-					You add an expense without leaving the list, and you can select several to change their
-					category, export them, or delete them together. Recurring payments have their own page,
-					which shows what is due next and what is paused. The Inbox collects alerts, such as a
-					limit you passed or rent that is due soon.
-				</CaseStudyReveal>
-				<ZoomableImageGroup images={expenseImages} width={2880} height={1800} />
-			</section>
-			<section id="budgets" tabIndex={-1} className="mt-22 outline-none">
-				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Budgets
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-6")}>
-					The budget bar marks today, so you can see when spending is ahead of the month. When a
-					category goes over its limit, the page says by how much and lets you raise the limit
-					there.
-				</CaseStudyReveal>
-				<ZoomableImageGroup images={budgetImages} width={2880} height={1800} />
-			</section>
-			<section id="ask" tabIndex={-1} className="mt-22 outline-none">
-				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Ask
+					AI Assistant
 				</CaseStudyReveal>
 				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
-					Ask is a chat that works on your ledger. You can give it a receipt or a bank statement,
-					and it lists what it read so you can check each expense before it is saved. When it can’t
-					tell what a payment was for, it asks.
+					I designed an assistant that records expenses from receipts and bank statements. It asks
+					about anything it can’t identify and saves nothing until you confirm.
 				</CaseStudyReveal>
 				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-6")}>
-					You can also use Ledgerly from Claude, which asks you before it adds anything. Ask and the
-					Claude connection are designed and not built yet.
+					I also designed an MCP integration for using Ledgerly from Claude and Codex.
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={askImages} width={2880} height={1800} />
 			</section>
-			<section id="states-and-phone" tabIndex={-1} className="mt-22 outline-none">
-				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					States and Phone
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
-					A new account sees when reports will appear. When the page can’t load, it says so and
-					offers another try.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-6")}>
-					On a phone, the figures stack in one column and the main pages move to a bar at the bottom
-					of the screen.
-				</CaseStudyReveal>
+			<section className="mt-22">
 				<ZoomableImageGroup images={stateImages} width={2880} height={1800} />
 			</section>
 			<CaseStudyLink href="/synctask" className="case-study-nav-card">

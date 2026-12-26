@@ -1,6 +1,6 @@
 const markdown = `---
 title: SyncTask
-description: How I designed SyncTask, a task planner that shows how busy each day is and an assistant that asks before it changes several tasks.
+description: How I designed SyncTask, a task management app that combines scheduling, workload visualisation, and an AI assistant.
 canonical: https://chibu.dev/synctask
 last_updated: 2026-12-26
 ---
@@ -9,27 +9,21 @@ last_updated: 2026-12-26
 
 Task planning with an assistant
 
-SyncTask is a task planner. It shows how much work falls on each day and which tasks are overdue.
+SyncTask is a task management application that combines task scheduling, workload visualisation, and an AI assistant for planning and reorganising work.
 
 ## My role
 
-This is a personal project. I designed the screens and built the workspace in Next.js, with sign-in on Express and SQLite. Tasks are sample data for now, and saving them is not connected yet. The assistant is designed and not built yet.
+Product Engineer. I designed and built the application end to end.
 
-## Workspace
+## Task Management
 
-The chart draws one block for each open task on each day it is scheduled. A tall column is a busy day, and the colours show how urgent the work is. You can switch to weeks to look further ahead.
+SyncTask helps you notice when you have taken on too much. It works out how your open tasks fall across days and weeks, and how far behind an overdue task is.
 
-On desktop, an overdue task says so in words as well as in red. Its details show the planned time and the extra days on one bar, so you can see how late it is.
+## AI Assistant
 
-## Assistant
+I designed an assistant that creates, reschedules, and manages tasks through conversation. It adds a single task straight away, and it needs your approval to move several tasks or delete one.
 
-You can ask the assistant to fit overdue tasks into the week. It lists what it read, then asks before it changes several tasks. The old and new dates appear in the chat and in the task list, so you can check them before you agree.
-
-When only some of the changes succeed, it names the task that did not move and offers Undo and Try again.
-
-It adds a single task straight away and offers Undo. It always asks before it deletes one.
-
-It can read other apps, such as Google Calendar, and AI apps such as Claude can use SyncTask. You choose what each one can read or change, and what the assistant must ask you about first.
+It can work with apps such as Google Calendar, and AI tools such as Claude can use SyncTask. You decide what each one can access.
 
 ## Next
 

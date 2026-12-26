@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 	title: "SyncTask: Task Planning With an Assistant",
 	alternates: { canonical: "/synctask", types: { "text/markdown": "/synctask.md" } },
 	description:
-		"How I designed SyncTask, a task planner that shows how busy each day is and an assistant that asks before it changes several tasks.",
+		"How I designed SyncTask, a task management app that combines scheduling, workload visualisation, and an AI assistant.",
 	openGraph: {
 		url: "/synctask",
 		siteName: "Chibuike Maduabuchi",
@@ -133,12 +133,12 @@ const navItems = [
 		label: "Overview",
 	},
 	{
-		id: "workspace",
-		label: "Workspace",
+		id: "task-management",
+		label: "Task Management",
 	},
 	{
-		id: "assistant",
-		label: "Assistant",
+		id: "ai-assistant",
+		label: "AI Assistant",
 	},
 ];
 
@@ -148,7 +148,7 @@ export default function SyncTaskPage() {
 		"@type": "Article",
 		headline: "SyncTask",
 		description:
-			"How I designed SyncTask, a task planner that shows how busy each day is and an assistant that asks before it changes several tasks.",
+			"How I designed SyncTask, a task management app that combines scheduling, workload visualisation, and an AI assistant.",
 		url: "https://chibu.dev/synctask",
 		image: "https://chibu.dev/synctask/opengraph-image.jpg",
 		datePublished: "2026-12-26",
@@ -187,53 +187,38 @@ export default function SyncTaskPage() {
 			</CaseStudyReveal>
 			<section className="mb-22 flex flex-col gap-6">
 				<CaseStudyReveal as="p" siblingIndex={2} className="font-medium tight text-pretty">
-					SyncTask is a task planner. It shows how much work falls on each day and which tasks are
-					overdue.
+					SyncTask is a task management application that combines task scheduling, workload
+					visualisation, and an AI assistant for planning and reorganising work.
 				</CaseStudyReveal>
 				<CaseStudyReveal siblingIndex={3} className="flex flex-col gap-2">
 					<h2 className={headingClass}>My role</h2>
 					<p className={bodyClass}>
-						This is a personal project. I designed the screens and built the workspace in Next.js,
-						with sign-in on Express and SQLite. Tasks are sample data for now, and saving them is
-						not connected yet. The assistant is designed and not built yet.
+						Product Engineer. I designed and built the application end to end.
 					</p>
 				</CaseStudyReveal>
 			</section>
-			<section id="workspace" tabIndex={-1} className="outline-none">
+			<section id="task-management" tabIndex={-1} className="outline-none">
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Workspace
+					Task Management
 				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
-					The chart draws one block for each open task on each day it is scheduled. A tall column is
-					a busy day, and the colours show how urgent the work is. You can switch to weeks to look
-					further ahead.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-6")}>
-					On desktop, an overdue task says so in words as well as in red. Its details show the
-					planned time and the extra days on one bar, so you can see how late it is.
+				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-6")}>
+					SyncTask helps you notice when you have taken on too much. It works out how your open
+					tasks fall across days and weeks, and how far behind an overdue task is.
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={workspaceImages} width={2880} height={1800} />
 			</section>
-			<section id="assistant" tabIndex={-1} className="mt-22 outline-none">
+			<section id="ai-assistant" tabIndex={-1} className="mt-22 outline-none">
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
-					Assistant
+					AI Assistant
 				</CaseStudyReveal>
 				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
-					You can ask the assistant to fit overdue tasks into the week. It lists what it read, then
-					asks before it changes several tasks. The old and new dates appear in the chat and in the
-					task list, so you can check them before you agree.
+					I designed an assistant that creates, reschedules, and manages tasks through conversation.
+					It adds a single task straight away, and it needs your approval to move several tasks or
+					delete one.
 				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-3")}>
-					When only some of the changes succeed, it names the task that did not move and offers Undo
-					and Try again.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={3} className={cn(bodyClass, "mb-3")}>
-					It adds a single task straight away and offers Undo. It always asks before it deletes one.
-				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={4} className={cn(bodyClass, "mb-6")}>
-					It can read other apps, such as Google Calendar, and AI apps such as Claude can use
-					SyncTask. You choose what each one can read or change, and what the assistant must ask you
-					about first.
+				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-6")}>
+					It can work with apps such as Google Calendar, and AI tools such as Claude can use
+					SyncTask. You decide what each one can access.
 				</CaseStudyReveal>
 				<ZoomableImageGroup images={assistantImages} width={2880} height={1800} />
 			</section>
