@@ -64,7 +64,6 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 	const nextButtonRef = useRef<HTMLButtonElement>(null);
 	const openerRef = useRef<HTMLAnchorElement>(null);
 	const dialogActionsRef = useRef<DialogActions>(null);
-	const hasSiblings = images.length > 1;
 
 	const isPreviewOpen = previewIndex !== null;
 
@@ -108,17 +107,13 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 
 	return (
 		<>
-			<div className={clsx("grid grid-cols-1 gap-4", hasSiblings && "md:grid-cols-2")}>
+			<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 				{images.map((image, index) => (
 					<motion.a
-						{...caseStudyRevealProps(reducedMotion, hasSiblings ? index % 2 : 1)}
+						{...caseStudyRevealProps(reducedMotion, index % 2)}
 						key={image.src.src}
 						href={image.src.src}
-						aria-label={
-							hasSiblings
-								? `Open image preview: ${image.alt}, ${index + 1} of ${images.length}`
-								: "Open image preview: " + image.alt
-						}
+						aria-label={`Open image preview: ${image.alt}, ${index + 1} of ${images.length}`}
 						layoutId={reducedMotion ? undefined : `zoom-group-${image.src.src}`}
 						onClick={(event) => {
 							if (
@@ -134,8 +129,7 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 							openPreview(index, event.currentTarget);
 						}}
 						className={clsx(
-							"block w-full cursor-zoom-in overflow-hidden rounded-xl ring ring-surface-hover [background:linear-gradient(var(--surface-muted),var(--surface-muted)),var(--background)]",
-							hasSiblings && "md:rounded-lg",
+							"block w-full cursor-zoom-in overflow-hidden rounded-xl ring ring-surface-hover [background:linear-gradient(var(--surface-muted),var(--surface-muted)),var(--background)] md:rounded-lg",
 							previewIndex === index && "pointer-events-none opacity-0",
 						)}
 						transition={{ type: "spring", duration: 0.2, bounce: 0 }}
@@ -188,76 +182,70 @@ export function ZoomableImageGroup({ images, width, height }: Props) {
 								<ThemedImage image={previewImage} width={width} height={height} />
 							</motion.div>
 
-							{hasSiblings && (
-								<div className="flex gap-4 lg:contents">
-									<motion.button
-										initial={
-											reducedMotion
-												? { opacity: 0 }
-												: { opacity: 0, scale: 0.9, filter: "blur(2px)" }
-										}
-										animate={
-											reducedMotion
-												? { opacity: previewIndex === 0 ? 0.4 : 1 }
-												: { opacity: previewIndex === 0 ? 0.4 : 1, scale: 1, filter: "blur(0px)" }
-										}
-										exit={
-											reducedMotion
-												? { opacity: 0, transition: { duration: 0.1 } }
-												: {
-														opacity: 0,
-														scale: 0.9,
-														filter: "blur(2px)",
-														transition: { duration: 0 },
-													}
-										}
-										transition={{ duration: 0.2, delay: reducedMotion ? 0 : 0.2 }}
-										ref={previousButtonRef}
-										type="button"
-										onClick={showPreviousImage}
-										disabled={previewIndex === 0}
-										aria-label="Previous image"
-										className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:left-4"
-									>
-										<ArrowLeft className="size-5" aria-hidden />
-									</motion.button>
-									<motion.button
-										initial={
-											reducedMotion
-												? { opacity: 0 }
-												: { opacity: 0, scale: 0.9, filter: "blur(2px)" }
-										}
-										animate={
-											reducedMotion
-												? { opacity: previewIndex === images.length - 1 ? 0.4 : 1 }
-												: {
-														opacity: previewIndex === images.length - 1 ? 0.4 : 1,
-														scale: 1,
-														filter: "blur(0px)",
-													}
-										}
-										exit={
-											reducedMotion
-												? { opacity: 0, transition: { duration: 0.1 } }
-												: {
-														opacity: 0,
-														scale: 0.9,
-														filter: "blur(2px)",
-														transition: { duration: 0 },
-													}
-										}
-										transition={{ duration: 0.2, delay: reducedMotion ? 0 : 0.2 }}
-										ref={nextButtonRef}
-										type="button"
-										onClick={showNextImage}
-										disabled={previewIndex === images.length - 1}
-										aria-label="Next image"
-										className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:right-4"
-									>
-										<ArrowRight className="size-5" aria-hidden />
-									</motion.button>
-								</div>
-							)}
+							<div className="flex gap-4 lg:contents">
+								<motion.button
+									initial={
+										reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9, filter: "blur(2px)" }
+									}
+									animate={
+										reducedMotion
+											? { opacity: previewIndex === 0 ? 0.4 : 1 }
+											: { opacity: previewIndex === 0 ? 0.4 : 1, scale: 1, filter: "blur(0px)" }
+									}
+									exit={
+										reducedMotion
+											? { opacity: 0, transition: { duration: 0.1 } }
+											: {
+													opacity: 0,
+													scale: 0.9,
+													filter: "blur(2px)",
+													transition: { duration: 0 },
+												}
+									}
+									transition={{ duration: 0.2, delay: reducedMotion ? 0 : 0.2 }}
+									ref={previousButtonRef}
+									type="button"
+									onClick={showPreviousImage}
+									disabled={previewIndex === 0}
+									aria-label="Previous image"
+									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:left-4"
+								>
+									<ArrowLeft className="size-5" aria-hidden />
+								</motion.button>
+								<motion.button
+									initial={
+										reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9, filter: "blur(2px)" }
+									}
+									animate={
+										reducedMotion
+											? { opacity: previewIndex === images.length - 1 ? 0.4 : 1 }
+											: {
+													opacity: previewIndex === images.length - 1 ? 0.4 : 1,
+													scale: 1,
+													filter: "blur(0px)",
+												}
+									}
+									exit={
+										reducedMotion
+											? { opacity: 0, transition: { duration: 0.1 } }
+											: {
+													opacity: 0,
+													scale: 0.9,
+													filter: "blur(2px)",
+													transition: { duration: 0 },
+												}
+									}
+									transition={{ duration: 0.2, delay: reducedMotion ? 0 : 0.2 }}
+									ref={nextButtonRef}
+									type="button"
+									onClick={showNextImage}
+									disabled={previewIndex === images.length - 1}
+									aria-label="Next image"
+									className="pointer-events-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-foreground/80 text-background transition-[background-color] duration-150 hover:bg-foreground disabled:cursor-default disabled:hover:bg-foreground/80 lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2 lg:right-4"
+								>
+									<ArrowRight className="size-5" aria-hidden />
+								</motion.button>
+							</div>
 
 							<DialogClose
 								render={

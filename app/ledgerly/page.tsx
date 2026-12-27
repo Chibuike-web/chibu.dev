@@ -8,8 +8,6 @@ import reportsLight from "@/assets/ledgerly/reports-light.webp";
 import reportsDark from "@/assets/ledgerly/reports-dark.webp";
 import categoriesLight from "@/assets/ledgerly/categories-light.webp";
 import categoriesDark from "@/assets/ledgerly/categories-dark.webp";
-import overviewLight from "@/assets/ledgerly/overview-light.webp";
-import overviewDark from "@/assets/ledgerly/overview-dark.webp";
 import expenseAddLight from "@/assets/ledgerly/expense-add-light.webp";
 import expenseAddDark from "@/assets/ledgerly/expense-add-dark.webp";
 import dateRangeLight from "@/assets/ledgerly/date-range-light.webp";
@@ -87,15 +85,11 @@ const expenseImages = [
 	},
 ];
 const budgetAndReportImages = [
+	{ src: reportsLight, darkSrc: reportsDark, alt: reportsAlt },
 	{
 		src: categoriesLight,
 		darkSrc: categoriesDark,
 		alt: "Reports screen with each month split into housing, food, transport, utilities, and lifestyle",
-	},
-	{
-		src: overviewLight,
-		darkSrc: overviewDark,
-		alt: "Overview screen with a daily spending chart where the ₦185,500 rent day has a broken bar and today is hatched",
 	},
 	{
 		src: budgetOverLight,
@@ -252,18 +246,11 @@ export default function LedgerlyPage() {
 				<CaseStudyReveal as="h2" className={cn(headingClass, "mb-3")}>
 					Budgets and Reports
 				</CaseStudyReveal>
-				<div className="mb-6">
-					<ZoomableImageGroup
-						images={[{ src: reportsLight, darkSrc: reportsDark, alt: reportsAlt }]}
-						width={reportsLight.width}
-						height={reportsLight.height}
-					/>
-				</div>
-				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-3")}>
+				<CaseStudyReveal as="p" siblingIndex={1} className={cn(bodyClass, "mb-3")}>
 					You can set a budget for the month and a limit for each category. Ledgerly tells you when
 					you are spending too fast, while there is still time to adjust.
 				</CaseStudyReveal>
-				<CaseStudyReveal as="p" siblingIndex={3} className={cn(bodyClass, "mb-6")}>
+				<CaseStudyReveal as="p" siblingIndex={2} className={cn(bodyClass, "mb-6")}>
 					Each month is compared with the budget that applied at the time, so a new budget doesn’t
 					change how past months are judged. The current month is treated as unfinished, so it is
 					never mistaken for a cheap one.
