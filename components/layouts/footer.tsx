@@ -5,7 +5,7 @@ import { clsx } from "cn/lite";
 import { Check, CopyIcon } from "lucide-react";
 import { ThemeSwitcher } from "../theme-switcher";
 
-export function Footer() {
+export function Footer({ year }: { year: number }) {
 	const { copyEmail, copied } = useCopyEmail();
 	const iconClass =
 		"absolute top-1/2 left-full ml-1 size-3.5 -translate-y-1/2 transition-[opacity,filter,scale,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
@@ -15,7 +15,7 @@ export function Footer() {
 			data-enter="8"
 			className="mount-footer mt-16 flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between font-medium tight"
 		>
-			<p className="w-full md:max-w-[12.5rem]">Built by Chibuike ©2026</p>
+			<p className="w-full md:max-w-[12.5rem]">Built by Chibuike ©{year}</p>
 			<button
 				data-js-only
 				type="button"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { Footer } from "@/components/layouts/footer";
 import { Experience } from "@/components/layouts/experience";
 import { Hero } from "@/components/layouts/hero";
@@ -12,7 +13,14 @@ export const metadata: Metadata = {
 	description: homepageDescription,
 };
 
-export default function Home() {
+async function getCurrentYear() {
+	"use cache";
+	cacheLife("days");
+	return new Date().getFullYear();
+}
+
+export default async function Home() {
+	const currentYear = await getCurrentYear();
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@type": "Person",
@@ -47,7 +55,7 @@ export default function Home() {
 			<Hero />
 			<Experience />
 			<Projects />
-			<Footer />
+			<Footer year={currentYear} />
 		</main>
 	);
 }
