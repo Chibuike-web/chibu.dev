@@ -10,8 +10,8 @@ import categoriesLight from "@/assets/ledgerly/categories-light.webp";
 import categoriesDark from "@/assets/ledgerly/categories-dark.webp";
 import expenseAddLight from "@/assets/ledgerly/expense-add-light.webp";
 import expenseAddDark from "@/assets/ledgerly/expense-add-dark.webp";
-import dateRangeLight from "@/assets/ledgerly/date-range-light.webp";
-import dateRangeDark from "@/assets/ledgerly/date-range-dark.webp";
+import expensesSelectedLight from "@/assets/ledgerly/expenses-selected-light.webp";
+import expensesSelectedDark from "@/assets/ledgerly/expenses-selected-dark.webp";
 import recurringLight from "@/assets/ledgerly/recurring-light.webp";
 import recurringDark from "@/assets/ledgerly/recurring-dark.webp";
 import inboxLight from "@/assets/ledgerly/inbox-light.webp";
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
 const headingClass = "font-medium tight text-balance";
 const bodyClass = "font-medium tight text-muted-foreground text-pretty";
 const reportsAlt =
-	"Ledgerly Reports screen with total spent, a monthly spending chart against the budget, the top categories, and a month by month table";
+	"Ledgerly Reports screen with a monthly spending chart against the budget, the top categories, and the budget used each month";
 const expenseImages = [
 	{
 		src: expenseAddLight,
@@ -71,12 +71,12 @@ const expenseImages = [
 	{
 		src: recurringLight,
 		darkSrc: recurringDark,
-		alt: "Recurring screen with the monthly total, the next payment, and a list of four active payments and one paused",
+		alt: "Recurring screen listing four active payments and one paused, with the next payment date and amount for each",
 	},
 	{
-		src: dateRangeLight,
-		darkSrc: dateRangeDark,
-		alt: "Date range picker with 3 to 12 August selected across two months",
+		src: expensesSelectedLight,
+		darkSrc: expensesSelectedDark,
+		alt: "Expenses screen with two expenses selected and a bar showing their total, with buttons to change category or delete",
 	},
 	{
 		src: inboxLight,
@@ -138,12 +138,12 @@ const stateImages = [
 	{
 		src: phoneLight,
 		darkSrc: phoneDark,
-		alt: "Three phone screens: the Overview, the key figures in Reports, and monthly spending by category",
+		alt: "Three phone screens: the Overview, monthly spending in Reports, and monthly spending by category",
 	},
 	{
 		src: expensePhoneLight,
 		darkSrc: expensePhoneDark,
-		alt: "Three phone screens: three expenses selected in the list, choosing a date range, and recurring payments",
+		alt: "Three phone screens: two expenses selected in the list, choosing a date range, and recurring payments",
 	},
 	{
 		src: budgetPhoneLight,
@@ -186,7 +186,7 @@ export default function LedgerlyPage() {
 		url: "https://chibu.dev/ledgerly",
 		image: "https://chibu.dev/ledgerly/opengraph-image.jpg",
 		datePublished: "2026-12-26",
-		dateModified: "2026-12-26",
+		dateModified: "2027-01-01",
 		author: {
 			"@type": "Person",
 			name: "Chibuike Maduabuchi",

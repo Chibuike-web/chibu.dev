@@ -2,7 +2,7 @@ const markdown = `---
 title: Ledgerly
 description: How I designed Ledgerly, a personal expense tracker for understanding where money goes and how spending compares with a budget.
 canonical: https://chibu.dev/ledgerly
-last_updated: 2026-12-26
+last_updated: 2027-01-01
 ---
 
 # Ledgerly
